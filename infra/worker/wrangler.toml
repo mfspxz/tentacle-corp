@@ -1,0 +1,34 @@
+# wrangler.toml — Cute Tentacle Cloud City edge router
+name = "ctcc-router"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+account_id = "243aabef9144fd3b8dd334cb19319e75"
+
+# KV namespace for the content queue + digest archive.
+# Create it once:  wrangler kv:namespace create CTCC_KV
+# Then paste the returned id below.
+[[kv_namespaces]]
+binding = "CTCC_KV"
+id = "8738ec40b04742fb887ba16d2d7aabb2"
+
+# D1 database for the Merkle-logged heartbeat ingest.
+# Create it once:  wrangler d1 create heartbeat-log
+# Then paste the returned database_id below, and run:
+#   wrangler d1 migrations apply heartbeat-log
+# (migrations live in ../heartbeat/migrations/)
+[[d1_databases]]
+binding = "HEARTBEAT_DB"
+database_name = "heartbeat-log"
+database_id = "ccb25914-29b4-4b2d-96d7-52e899d074e1"
+migrations_dir = "../heartbeat/migrations"
+
+# Cron triggers (optional — the scheduled() skeleton in worker.js).
+# Remove this block if you don't want cron.
+[triggers]
+crons = ["0 6 * * *"]
+
+# NOTE: secrets are NEVER committed here. Set them with:
+#   wrangler secret put CTCC_WEBHOOK_SECRET
+#   wrangler secret put N8N_DIGEST_WEBHOOK   # optional
+#   wrangler secret put HEARTBEAT_SECRET     # shared secret for /ingest /root /handshake
+#                                            # (x-heartbeat-secret header; device holds it too)

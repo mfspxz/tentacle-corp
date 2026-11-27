@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141417">
+<title>ODIN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF2E88'/%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23FF2E88' stroke-opacity='.35' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* Lock-screen critical CSS only. Nothing else loads until unlock. */
+html,body{margin:0;height:100%;background:#141417;color:#F2EFE9;
+  font-family:"JetBrains Mono",ui-monospace,monospace;}
+.unlock{min-height:100dvh;display:flex;align-items:center;justify-content:center;}
+.unlock-card{width:min(340px,88vw);text-align:center;
+  border:1px solid #2a2a2e;border-radius:8px;padding:36px 28px;background:#141417;}
+.unlock-mark{font-family:Anton,Impact,sans-serif;font-size:52px;letter-spacing:.14em;
+  color:#FF2E88;text-shadow:0 0 18px rgba(255,46,136,.55);}
+.unlock-card input{width:100%;box-sizing:border-box;margin:22px 0 12px;
+  background:#0c0c0e;border:1px solid #2a2a2e;border-radius:4px;color:#F2EFE9;
+  font:inherit;font-size:14px;padding:12px;text-align:center;}
+.unlock-card input:focus{outline:none;border-color:#FF2E88;}
+.unlock-card button{width:100%;background:#FF2E88;border:0;border-radius:4px;
+  color:#141417;font:inherit;font-weight:700;letter-spacing:.2em;padding:12px;cursor:pointer;}
+.unlock-card button:disabled{opacity:.5;cursor:wait;}
+.unlock-err{min-height:20px;margin-top:12px;color:#FF3B3B;font-size:12px;}
+.unlock-note{margin-top:8px;color:#8A8D91;font-size:11px;line-height:1.5;}
+.hidden{display:none!important;}
+</style>
+</head>
+<body>
+
+<!-- ============ LOCK (the only thing that exists pre-unlock) ============ -->
+<div id="unlock" class="unlock">
+  <div class="unlock-card">
+    <div class="unlock-mark">ODIN</div>
+    <input id="secret" type="password" placeholder="secret" autocomplete="off" spellcheck="false">
+    <button id="unlock-btn">UNLOCK</button>
+    <div id="unlock-err" class="unlock-err"></div>
+    <div class="unlock-note">no secret, no console.<br>the secret never leaves this tab except as a request header.</div>
+  </div>
+</div>
+
+<!-- ============ CONSOLE (hidden, inert, and URL-free until unlock) ============ -->
+<div id="console" class="console hidden" aria-hidden="true">
+
+  <div id="map"></div>
+
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+  <div class="crosshair"></div>
+
+  <header class="hud-top">
+    <div class="hud-brand">ODIN</div>
+    <div id="net-state" class="net-state online mono">ONLINE</div>
+  </header>
+
+  <aside class="hud-readout mono">
+    <div class="ro-row"><span>LAT</span><b id="ro-lat">--</b></div>
+    <div class="ro-row"><span>LON</span><b id="ro-lon">--</b></div>
+    <div class="ro-row"><span>AGE</span><b id="ro-age">--</b></div>
+    <div class="ro-row"><span>BATCH</span><b id="ro-batch">--</b></div>
+    <div class="ro-row"><span>MODE</span><b id="ro-mode">LIVE</b></div>
+  </aside>
+
+  <aside class="hud-status mono">
+    <div class="panel-title">CITY STATUS</div>
+    <div class="st-row"><span>AI ROUTER</span><b id="st-router" class="st-unknown">…</b></div>
+    <div class="st-row"><span>HEARTBEAT</span><b id="st-hb" class="st-unknown">…</b></div>
+  </aside>
+
+  <aside class="hud-panel">
+    <div class="panel-title">DEVICES</div>
+    <select id="device-picker" class="mono"></select>
+    <div class="panel-title">LAYERS</div>
+    <label class="layer"><input type="checkbox" id="layer-live" checked> <span>HEARTBEAT</span><em>live</em></label>
+    <label class="layer"><input type="checkbox" id="layer-visits"> <span>LIFELOG VISITS</span><em>awaiting feed</em></label>
+    <label class="layer"><input type="checkbox" id="layer-entities"> <span>ENTITIES</span><em>awaiting coordinates</em></label>
+    <div id="layer-note" class="layer-note mono"></div>
+  </aside>
+
+  <footer class="hud-time mono">
+    <span class="t-label">TIME</span>
+    <input type="datetime-local" id="t-since" step="60">
+    <span class="t-label">→</span>
+    <input type="datetime-local" id="t-until" step="60">
+    <button id="t-play">▶ REPLAY</button>
+    <button id="t-live">● LIVE</button>
+    <input type="range" id="t-scrub" min="0" max="1000" value="0" disabled>
+  </footer>
+
+  <div id="offline-banner" class="offline-banner mono hidden">OFFLINE — LAST KNOWN</div>
+</div>
+
+<script>
+/* Bootstrap: unlock gate ONLY. Zero network calls except the unlock probe.
+   The probe goes to this worker's own /probe route, which forwards to the
+   backend server-side — no backend URLs ever appear in the DOM pre-unlock.
+   Leaflet, fonts, and app.js are injected only after a valid secret. */
+(function () {
+  var btn = document.getElementById("unlock-btn");
+  var input = document.getElementById("secret");
+  var err = document.getElementById("unlock-err");
+
+  function fail(msg) {
+    err.textContent = msg;
+    btn.disabled = false;
+    btn.textContent = "UNLOCK";
+  }
+
+  function inject(src, kind, onload) {
+    var el;
+    if (kind === "js") {
+      el = document.createElement("script");
+      el.src = src;
+    } else {
+      el = document.createElement("link");
+      el.rel = "stylesheet";
+      el.href = src;
+    }
+    if (onload) el.onload = onload;
+    document.head.appendChild(el);
+  }
+
+  function boot(secret) {
+    // Order matters: fonts -> app css -> leaflet css -> leaflet js -> app js.
+    inject("https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap", "css");
+    var keyq = "?key=" + encodeURIComponent(secret);
+    inject("/styles.css" + keyq, "css");
+    inject("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "css");
+    inject("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "js", function () {
+      inject("/app.js" + keyq, "js");
+    });
+    document.getElementById("unlock").classList.add("hidden");
+    var c = document.getElementById("console");
+    c.classList.remove("hidden");
+    c.setAttribute("aria-hidden", "false");
+  }
+
+  async function unlock() {
+    var secret = input.value;
+    if (!secret) { fail("ENTER THE SECRET"); return; }
+    btn.disabled = true;
+    btn.textContent = "VERIFYING…";
+    err.textContent = "";
+    var ctrl = new AbortController();
+    var to = setTimeout(function () { ctrl.abort(); }, 15000);
+    try {
+      var r = await fetch("/probe", {
+        method: "POST",
+        headers: { "x-heartbeat-secret": secret },
+        signal: ctrl.signal
+      });
+      clearTimeout(to);
+      var body = null;
+      try { body = await r.json(); } catch (e) {}
+      var st = (body && body.status) || 0;
+      if (st === 401) { fail("401 — WRONG SECRET"); return; }
+      if (st < 200 || st >= 300) { fail("CONSOLE UNREACHABLE"); return; }
+      try { sessionStorage.setItem("odin_secret", secret); } catch (e) {}
+      boot(secret);
+    } catch (e) {
+      clearTimeout(to);
+      fail("OFFLINE — CANNOT VERIFY");
+    }
+  }
+
+  // Restore an unlocked tab without re-prompting (session only).
+  try {
+    var restored = sessionStorage.getItem("odin_secret");
+    if (restored) {
+      document.getElementById("unlock").classList.add("hidden");
+      var c0 = document.getElementById("console");
+      c0.classList.remove("hidden");
+      c0.setAttribute("aria-hidden", "false");
+      inject("https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap", "css");
+      var keyq0 = "?key=" + encodeURIComponent(restored);
+      inject("/styles.css" + keyq0, "css");
+      inject("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "css");
+      inject("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "js", function () {
+        inject("/app.js" + keyq0, "js");
+      });
+    }
+  } catch (e) {}
+
+  btn.addEventListener("click", unlock);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") unlock(); });
+})();
+</script>
+</body>
+</html>

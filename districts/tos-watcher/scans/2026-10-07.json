@@ -1,0 +1,125 @@
+{
+ "ts": "2026-10-07T03:54:44.160Z",
+ "results": [
+  {
+   "name": "Google AI Studio",
+   "url": "https://ai.google.dev/pricing",
+   "note": "Gemini API free tier limits",
+   "ok": true,
+   "status": 200,
+   "bytes": 335674,
+   "hash": "87c4a833c5e0b4a07e9c9ea9d8d4dc151bafd31f0c54f64f87c354d0fd3490b6",
+   "ms": 3718
+  },
+  {
+   "name": "Groq",
+   "url": "https://groq.com/pricing",
+   "note": "Free inference rate limits",
+   "ok": true,
+   "status": 200,
+   "bytes": 54275,
+   "hash": "f35e08ef9b4ffc1226da9d90359136ace00843ce1cd8d656c67a68f8ff1992fd",
+   "ms": 1161
+  },
+  {
+   "name": "Mistral",
+   "url": "https://mistral.ai/pricing",
+   "note": "La Plateforme free/experiment plan",
+   "ok": true,
+   "status": 200,
+   "bytes": 406072,
+   "hash": "164e4b4a9aed5fb9bf3a8dcf2dcf5fb8e778feb54c084e8d239aa184c769b961",
+   "ms": 1225
+  },
+  {
+   "name": "NVIDIA NIM",
+   "url": "https://build.nvidia.com/terms",
+   "note": "Free tier terms of use",
+   "ok": true,
+   "status": 200,
+   "bytes": 54186,
+   "hash": "120da67afba1f9d4a583ab63b2e3ead28d8ea1ce955339989350534a8c96d1c8",
+   "ms": 1166
+  },
+  {
+   "name": "Cloudflare Workers",
+   "url": "https://developers.cloudflare.com/workers/platform/pricing/",
+   "note": "Workers free tier",
+   "ok": true,
+   "status": 200,
+   "bytes": 284348,
+   "hash": "72153d4a634c85b1fae66f2c4bbf14fb698bfe7c29d3975f1d6671db165a0f5e",
+   "ms": 904
+  },
+  {
+   "name": "Supabase",
+   "url": "https://supabase.com/pricing",
+   "note": "Free plan limits + pause policy",
+   "ok": true,
+   "status": 200,
+   "bytes": 386813,
+   "hash": "3646e7bc8ec532f9bc4f27ecfdc9c3d2b10141395d857fbc0f34bba2ed412c68",
+   "ms": 1047
+  },
+  {
+   "name": "Neon",
+   "url": "https://neon.com/pricing",
+   "note": "Free Postgres plan",
+   "ok": true,
+   "status": 200,
+   "bytes": 658102,
+   "hash": "ed703e8def47d466ff3bb30ab9049eccd13d05f80434bcac6da51091d0e359c6",
+   "ms": 898
+  },
+  {
+   "name": "GitHub Actions",
+   "url": "https://docs.github.com/en/billing/managing-billing-for-github-actions",
+   "note": "Free minutes",
+   "ok": true,
+   "status": 200,
+   "bytes": 226714,
+   "hash": "e001c61e9e816f9d905b70717e994c6bf93061f657474453c259efa66428720b",
+   "ms": 1732
+  },
+  {
+   "name": "n8n",
+   "url": "https://n8n.io/pricing/",
+   "note": "Self-host vs cloud terms",
+   "ok": true,
+   "status": 200,
+   "bytes": 501449,
+   "hash": "c8f48dbb28d0f6542f6664c55a5a963f4f75374743aaa856690223a5409d6ac4",
+   "ms": 1041
+  },
+  {
+   "name": "OpenRouter",
+   "url": "https://openrouter.ai/docs",
+   "note": "Free model availability",
+   "ok": true,
+   "status": 200,
+   "bytes": 792655,
+   "hash": "ad07f426a898859748ed9e031af07ff503f89e1b165ec7ee8b5bfa6132588d3f",
+   "ms": 1536
+  },
+  {
+   "name": "Cohere",
+   "url": "https://cohere.com/pricing",
+   "note": "Trial key terms",
+   "ok": true,
+   "status": 200,
+   "bytes": 535554,
+   "hash": "e35775b30faece190f0e2fbb5d9b4805547bd112bef68a2e8f577464d1893f21",
+   "ms": 990
+  },
+  {
+   "name": "Brevo",
+   "url": "https://www.brevo.com/pricing/",
+   "note": "Free email tier",
+   "ok": true,
+   "status": 200,
+   "bytes": 632971,
+   "hash": "52be741622c6f7ad0747581de2fb3f80aca1bafe1af3029c0373a4bbb073fe1b",
+   "ms": 1021
+  }
+ ]
+}

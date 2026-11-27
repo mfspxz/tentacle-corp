@@ -1,0 +1,23 @@
+{"ts": "2026-10-07T04:27:34Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-07T04:31:58Z", "signal": "TOS_DRIFT", "lane": "groq", "detail": "page changed: https://groq.com/pricing (00000000000000000000000000000000 -> 81bce6bbcf6f4a9c4fae106c3a3b8e11)"}
+{"ts": "2026-10-07T23:15:04Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-08T00:15:11Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-10T14:21:47Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-10T22:32:48Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-11T06:48:50Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-11T10:33:59Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-11T15:04:53Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-11T16:15:00Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-12T04:10:37Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-12T05:12:39Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-12T07:59:28Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-26T18:35:32Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-10-27T17:35:32Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-06T20:31:11Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-16T22:30:23Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-20T12:34:29Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-20T14:17:40Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-20T23:19:16Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-21T02:25:36Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-23T14:48:26Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}
+{"ts": "2026-11-23T20:05:09Z", "signal": "ROUTER_DOWN", "lane": "ai-router", "detail": "/health unreachable or non-200"}

@@ -1,0 +1,9 @@
+name = "tentacle-status"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+# PRIVATE. Secret-gated on every route (fail-closed). STATUS_KEY is set via
+# the Cloudflare skill's set-secret.py (value from stdin, never argv/files in
+# chat). Until D3's voice pass, this worker is private-only.
+# [vars]
+# STATUS_KEY is a secret, not a var. See districts/status/STATUS.md.

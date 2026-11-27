@@ -1,0 +1,62 @@
+{
+ "gemini": {
+  "url": "https://ai.google.dev/pricing",
+  "hash": "16ceeac59ee66908550e1a0aedefa0f2",
+  "ts": "2026-10-07T04:30:52Z"
+ },
+ "groq": {
+  "url": "https://groq.com/pricing",
+  "hash": "81bce6bbcf6f4a9c4fae106c3a3b8e11",
+  "ts": "2026-10-07T04:30:54Z"
+ },
+ "mistral": {
+  "url": "https://mistral.ai/pricing",
+  "hash": "a87f9404e42b2be63b2ca35d3032c377",
+  "ts": "2026-10-07T04:30:55Z"
+ },
+ "nvidia": {
+  "url": "https://build.nvidia.com/explore/discover",
+  "hash": "039e72175cdfb3732dd80a8a15e1750e",
+  "ts": "2026-10-07T04:30:57Z"
+ },
+ "openrouter": {
+  "url": "https://openrouter.ai/docs",
+  "hash": "0d0019d2cdbab6ffc3092a73d74f1ab4",
+  "ts": "2026-10-07T04:31:00Z"
+ },
+ "zai": {
+  "url": "https://z.ai/subscribe",
+  "hash": "2cfc25bc66149d23d65d65df2077ec66",
+  "ts": "2026-10-07T04:31:02Z"
+ },
+ "sambanova": {
+  "url": "https://sambanova.ai/",
+  "hash": "df4ff582380f8797c0fa4318add5b51f",
+  "ts": "2026-10-07T04:31:32Z"
+ },
+ "deepseek": {
+  "url": "https://www.deepseek.com/",
+  "hash": "fc82ed5af2eced62bc970cf0d73b2401",
+  "ts": "2026-10-07T04:31:05Z"
+ },
+ "pollinations": {
+  "url": "https://pollinations.ai/",
+  "hash": "4f169d85e5f28277dbd44fb96ea995d1",
+  "ts": "2026-10-07T04:31:05Z"
+ },
+ "kilo": {
+  "url": "https://kilo.ai/",
+  "hash": "02b6ce96c70593981f607a4d9bc27ca1",
+  "ts": "2026-10-07T04:31:07Z"
+ },
+ "ovhcloud": {
+  "url": "https://www.ovhcloud.com/en/public-cloud/prices/",
+  "hash": "b6978699a5b33903ae6d9415db41be7f",
+  "ts": "2026-10-07T04:31:13Z"
+ },
+ "llm7": {
+  "url": "https://llm7.io/",
+  "hash": "d695d9548ba6860a6389c866e9f789b9",
+  "ts": "2026-10-07T04:31:13Z"
+ }
+}

@@ -1,0 +1,27 @@
+# rclone.conf.template — Cloudflare R2 remote for Tentacle City
+#
+# USAGE: point rclone at this file; do NOT copy secrets into it.
+#   export RCLONE_CONFIG=/opt/tentacle-corp/infra/r2/rclone.conf.template
+#   export R2_ACCOUNT_ID=... R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=...
+# rclone expands ${VAR} from the environment at runtime (never commit real values).
+#
+# Credential source of truth: Zackary pastes the R2 API token values into
+# Secure Vault; they are exported as env vars on the host running backups.
+# This file must NEVER contain real credentials (it lives in git).
+
+[r2]
+type = s3
+provider = Cloudflare
+access_key_id = ${R2_ACCESS_KEY_ID}
+secret_access_key = ${R2_SECRET_ACCESS_KEY}
+endpoint = https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+region = auto
+acl = private
+no_check_bucket = true
+
+# Notes
+# - R2 is S3-compatible. This remote only reaches buckets the token allows.
+#   Verified working 2026-10-05 against bucket: cute-city-production
+#   (token scope: R2 S3-API only — no Workers/D1/KV).
+# - If you ever materialize this template with real values (don't),
+#   chmod 600 it immediately.

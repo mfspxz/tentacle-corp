@@ -1,0 +1,12 @@
+# odin-map — ODIN field console (private).
+# Deploys are done by the parent agent. Do NOT deploy from here.
+name = "odin-map"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+# NOTE: secrets are NEVER committed here and NEVER in code.
+# The heartbeat secret lives in the user's browser sessionStorage only.
+# This worker holds no bindings — it serves the console shell and gates
+# /app.js + /styles.css behind a ?key= check forwarded to the backend.
+# Endgame: Cloudflare Access email-allowlist (provisioned in dashboard).

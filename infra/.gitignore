@@ -1,0 +1,16 @@
+# Dependencies / local junk
+node_modules/
+.wrangler/
+.dev.vars
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
